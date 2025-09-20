@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  backend:
+    build: ./apps/backend
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      - DATA_DIR=/app/data
+      - JWT_SECRET=dev_secret_change_me
+      - TENANT_ID=demo_tenant
+    volumes:
+      - ./data:/app/data
+    ports: ["4000:4000"]
+  frontend:
+    build: ./apps/frontend
+    environment:
+      - NEXT_PUBLIC_API_BASE=http://backend:4000
+    ports: ["3000:3000"]
+    depends_on: [backend]

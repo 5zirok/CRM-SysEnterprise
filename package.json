@@ -1,0 +1,20 @@
+{
+  "name": "pos-crm-starter",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c green,blue \"pnpm --filter @app/backend dev\" \"pnpm --filter @app/frontend dev\"",
+    "build": "pnpm -r build",
+    "start": "concurrently -n backend,frontend -c green,blue \"pnpm --filter @app/backend start\" \"pnpm --filter @app/frontend start\"",
+    "lint": "pnpm -r lint",
+    "format": "pnpm -r format"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "packageManager": "pnpm@9.12.0"
+}
